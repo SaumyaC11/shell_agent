@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {
+      "timestamp": "2026-06-04T15:58:10.521649",
+      "command": "apt-get update -y",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 2635,
+      "stdout": "Hit:1 http://deb.debian.org/debian trixie InRelease\nGet:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]\nGet:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]\nGet:4 http://deb.debian.org/debian trixie/main amd64 Packages [9671 kB]\nGet:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [5412 B]\nGet:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [207 kB]\nFetched 9975 kB in 2s (6051 kB/s)\nReading package lists...\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-04T15:59:10.546537",
+      "command": "apt-get install -y default-jdk",
+      "exit_code": -1,
+      "success": false,
+      "duration_ms": 60023,
+      "stdout": "",
+      "stderr": "Command timed out after 60s"
+    },
+    {
+      "timestamp": "2026-06-04T15:59:13.274289",
+      "command": "apt-get install -y --no-install-recommends default-jre-headless",
+      "exit_code": 100,
+      "success": false,
+      "duration_ms": 109,
+      "stdout": "",
+      "stderr": "E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 35 (apt-get)\nE: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?\n"
+    },
+    {
+      "timestamp": "2026-06-04T15:59:15.860459",
+      "command": "while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do sleep 2; done && apt-get install -y default-jdk",
+      "exit_code": 100,
+      "success": false,
+      "duration_ms": 111,
+      "stdout": "",
+      "stderr": "E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 35 (apt-get)\nE: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), is another process using it?\n"
+    }
+  ],
+  "summary": {
+    "steps_completed": [
+      "[1] Update apt-get package lists"
+    ],
+    "steps_failed": [
+      "[2] Install Java (required for Kafka and Zookeeper) (timeout)",
+      "[2] Install Java (required for Kafka and Zookeeper) (unknown)",
+      "[2] Install Java (required for Kafka and Zookeeper) (unknown)"
+    ],
+    "errors_seen": [
+      {
+        "step": 2,
+        "error_type": "timeout",
+        "command": "apt-get install -y default-jdk"
+      }
+    ],
+    "total_attempts": 4
+  }
+}
