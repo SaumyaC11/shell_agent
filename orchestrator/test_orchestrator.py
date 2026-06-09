@@ -1,6 +1,7 @@
 """
-End-to-end integration test for Component 7.
-Runs a real goal through the full pipeline: Planner -> Docker -> Observer -> Reasoner.
+End-to-end integration test for the Orchestrator.
+Runs a real goal through the full true ReAct loop: Planner -> Docker -> Observer -> repeat.
+Requires Docker running and ANTHROPIC_API_KEY in .env.
 
     cd learn_claude
     python -m orchestrator.test_orchestrator
@@ -19,7 +20,7 @@ def run_tests():
     result = orchestrator.run("install the requests library and verify it is importable")
 
     if result.success and result.steps_completed >= 1:
-        print(f"[PASS] goal succeeded — {result.steps_completed} steps, log: {result.log_path}")
+        print(f"[PASS] goal succeeded in {result.steps_completed} steps, log: {result.log_path}")
         passed += 1
     else:
         print(f"[FAIL] expected success, got: {result.final_message}")
@@ -42,9 +43,9 @@ def run_tests():
     print("=" * 50)
     print(f"Results: {passed} passed, {failed} failed")
     if failed == 0:
-        print("Component 7 (Orchestrator) -- READY")
+        print("Orchestrator -- READY")
     else:
-        print("Fix the failures above before moving to Component 8.")
+        print("Fix the failures above before moving to the CLI.")
 
 
 if __name__ == "__main__":

@@ -2,16 +2,14 @@ import json
 import os
 from dataclasses import dataclass
 from datetime import datetime
-from typing import List
 
 from executor.executor import Executor
 from memory.memory_store import MemoryStore
-from observer.observer import observe, Status
-from planner.planner import Planner, Step
-from reasoner.reasoner import Action, ReasonContext, Reasoner
-from sandbox.docker_sandbox import DockerSandbox, SandboxError
+from observer.observer import observe
+from planner.planner import Planner, NextAction
+from sandbox.docker_sandbox import DockerSandbox
 
-MAX_RETRIES_PER_STEP = 3
+MAX_STEPS = 20  # safety valve — prevents infinite loops
 
 
 @dataclass
@@ -25,8 +23,9 @@ class OrchestratorResult:
 
 class Orchestrator:
     """
-    Wires Planner → [Executor → Observer → Reasoner] loop → Memory.
-    Entry point: orchestrator.run(goal)
+    True ReAct loop: Thought -> Act -> Observe -> repeat until done or MAX_STEPS.
+    No upfront plan. The Planner sees the full TAO history on every iteration
+    and decides the single next action based on what actually happened.
     """
 
     def __init__(self, log_dir: str = "logs"):
@@ -37,102 +36,58 @@ class Orchestrator:
         self._header(goal)
 
         planner = Planner()
-        reasoner = Reasoner()
         memory = MemoryStore()
-
-        steps: List[Step] = planner.plan(goal)
-        self._print_plan(steps)
-
-        steps_completed = 0
-        steps_failed = 0
+        step_num = 0
         log_path = ""
 
         with DockerSandbox() as sandbox:
             executor = Executor(sandbox, log_dir=self.log_dir)
             log_path = executor.log_path()
 
-            for step in steps:
-                self._step_header(step, len(steps))
-                current_command = step.command
-                attempt = 0
-                step_done = False
+            while step_num < MAX_STEPS:
+                step_num += 1
 
-                while not step_done:
-                    attempt += 1
+                # THINK — LLM sees full history and decides next action
+                action = planner.next_action(goal, memory.get_history())
 
-                    # ACT
-                    result = executor.run(current_command)
-
-                    # OBSERVE
-                    obs = observe(result, step)
-
-                    # REASON
-                    context = ReasonContext(
-                        goal=goal,
-                        plan=steps,
-                        current_step=step,
-                        observation=obs,
-                        memory=memory.get_context(),
-                        attempt_number=attempt,
-                    )
-                    decision = reasoner.reason(context)
-
-                    # RECORD
-                    memory.record(step, current_command, obs, decision, attempt)
-
-                    # DECIDE
-                    if decision.action == Action.CONTINUE:
-                        self._print_step_done(step, attempt)
-                        steps_completed += 1
-                        step_done = True
-
-                    elif decision.action == Action.RETRY_WITH_FIX:
-                        if attempt >= MAX_RETRIES_PER_STEP:
-                            # safety valve: stop retrying even if Reasoner says retry
-                            self._print_give_up(step, decision.explanation)
-                            steps_failed += 1
-                            self._merge_log(log_path, memory)
-                            return self._result(
-                                success=False,
-                                steps_completed=steps_completed,
-                                steps_failed=steps_failed,
-                                message=f"Gave up on step {step.index} after {attempt} attempts. "
-                                        f"Reason: {decision.explanation}",
-                                log_path=log_path,
-                                memory=memory,
-                            )
-                        # swap in the fix command and loop
-                        next_cmd = decision.next_command or current_command
-                        print(f"[RETRY]  attempt {attempt + 1} — {decision.explanation}")
-                        print(f"         new cmd: {next_cmd}")
-                        current_command = next_cmd
-
-                    elif decision.action == Action.SKIP:
-                        print(f"[SKIP]   step {step.index} skipped — {decision.explanation}")
-                        step_done = True
-
-                    elif decision.action == Action.GIVE_UP:
-                        self._print_give_up(step, decision.explanation)
-                        steps_failed += 1
-                        self._merge_log(log_path, memory)
+                if action.is_done:
+                    self._merge_log(log_path, memory)
+                    if action.give_up:
                         return self._result(
                             success=False,
-                            steps_completed=steps_completed,
-                            steps_failed=steps_failed,
-                            message=f"Could not complete step {step.index}: {decision.explanation}",
-                            log_path=log_path,
                             memory=memory,
+                            message=f"Agent gave up: {action.final_message}",
+                            log_path=log_path,
                         )
+                    return self._result(
+                        success=True,
+                        memory=memory,
+                        message=action.final_message,
+                        log_path=log_path,
+                    )
 
+                # ACT
+                self._print_action(step_num, action)
+                result = executor.run(action.command)
+
+                # OBSERVE
+                obs = observe(result)
+
+                # RECORD — full TAO entry into memory for the next iteration
+                memory.record(
+                    thought=action.thought,
+                    command=action.command,
+                    description=action.description,
+                    observation=obs,
+                )
+
+        # MAX_STEPS reached without the agent declaring done
         self._merge_log(log_path, memory)
-
         return self._result(
-            success=True,
-            steps_completed=steps_completed,
-            steps_failed=steps_failed,
-            message=f"Goal achieved in {steps_completed} steps.",
-            log_path=log_path,
+            success=False,
             memory=memory,
+            message=f"Reached {MAX_STEPS} steps without completing the goal.",
+            log_path=log_path,
         )
 
     # ------------------------------------------------------------------
@@ -141,29 +96,18 @@ class Orchestrator:
 
     def _header(self, goal: str):
         print()
-        print("=" * 50)
-        print(f"  Agent Harness")
+        print("=" * 60)
+        print(f"  Agent Harness — true ReAct loop")
         print(f"  Goal: {goal}")
-        print("=" * 50)
+        print("=" * 60)
 
-    def _print_plan(self, steps: List[Step]):
-        print(f"\n[PLAN]  {len(steps)} steps:")
-        for s in steps:
-            print(f"        [{s.index}] {s.description}")
-        print()
-
-    def _step_header(self, step: Step, total: int):
-        print(f"--- Step {step.index}/{total}: {step.description} ---")
-
-    def _print_step_done(self, step: Step, attempts: int):
-        retry_note = f" ({attempts - 1} retry)" if attempts > 1 else ""
-        print(f"[DONE]  step {step.index} complete{retry_note}\n")
-
-    def _print_give_up(self, step: Step, explanation: str):
-        print(f"[GIVE UP] step {step.index} failed - {explanation}")
+    def _print_action(self, step_num: int, action: NextAction):
+        print(f"\n[STEP {step_num}]")
+        print(f"  Thought: {action.thought}")
+        print(f"  Command: {action.command}")
 
     def _merge_log(self, log_path: str, memory: MemoryStore):
-        """Append the memory summary into the executor's session log — one file total."""
+        """Merge the TAO history summary into the executor's session log."""
         try:
             with open(log_path) as f:
                 commands = json.load(f)
@@ -177,17 +121,21 @@ class Orchestrator:
         with open(log_path, "w") as f:
             json.dump(merged, f, indent=2)
 
-    def _result(self, success, steps_completed, steps_failed, message, log_path, memory) -> OrchestratorResult:
+    def _result(self, success: bool, memory: MemoryStore, message: str, log_path: str) -> OrchestratorResult:
+        history = memory.get_history()
+        steps_completed = sum(1 for r in history if r.status in ("success", "warning"))
+        steps_failed = sum(1 for r in history if r.status in ("known_error", "unknown_error"))
+
         print()
-        print("=" * 50)
-        status = "SUCCESS" if success else "FAILED"
-        print(f"  {status}")
+        print("=" * 60)
+        print(f"  {'SUCCESS' if success else 'FAILED'}")
         print(f"  {message}")
         print(f"  Steps completed : {steps_completed}")
         print(f"  Steps failed    : {steps_failed}")
         print(f"  Session log     : {log_path}")
-        print("=" * 50)
+        print("=" * 60)
         print()
+
         return OrchestratorResult(
             success=success,
             steps_completed=steps_completed,

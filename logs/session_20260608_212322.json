@@ -1,0 +1,165 @@
+{
+  "commands": [
+    {
+      "timestamp": "2026-06-08T21:23:25.964635",
+      "command": "nvidia-smi 2>&1 || echo 'No NVIDIA GPU found'",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 103,
+      "stdout": "sh: 1: nvidia-smi: not found\nNo NVIDIA GPU found\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:23:32.080686",
+      "command": "python3 --version && pip show tensorflow 2>/dev/null || echo 'tensorflow not installed'",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 1401,
+      "stdout": "Python 3.11.15\ntensorflow not installed\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:28:36.994384",
+      "command": "pip install tensorflow[and-cuda] 2>&1 | tail -20",
+      "exit_code": -1,
+      "success": false,
+      "duration_ms": 300022,
+      "stdout": "",
+      "stderr": "Command timed out after 300s"
+    },
+    {
+      "timestamp": "2026-06-08T21:29:22.587442",
+      "command": "pip install birdnetlib 2>&1 | tail -30",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 42051,
+      "stdout": "   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 134.1/134.1 kB 5.9 MB/s eta 0:00:00\nDownloading charset_normalizer-3.4.7-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (214 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 214.1/214.1 kB 6.7 MB/s eta 0:00:00\nDownloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 355.2/355.2 kB 6.9 MB/s eta 0:00:00\nDownloading cycler-0.12.1-py3-none-any.whl (8.3 kB)\nDownloading fonttools-4.63.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 5.1/5.1 MB 8.1 MB/s eta 0:00:00\nDownloading idna-3.18-py3-none-any.whl (65 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 65.5/65.5 kB 1.7 MB/s eta 0:00:00\nDownloading kiwisolver-1.5.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.4/1.4 MB 7.0 MB/s eta 0:00:00\nUsing cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)\nDownloading packaging-26.2-py3-none-any.whl (100 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 100.2/100.2 kB 2.2 MB/s eta 0:00:00\nDownloading pillow-12.2.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 7.1/7.1 MB 5.1 MB/s eta 0:00:00\nDownloading pyparsing-3.3.2-py3-none-any.whl (122 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 122.8/122.8 kB 4.8 MB/s eta 0:00:00\nDownloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 229.9/229.9 kB 3.8 MB/s eta 0:00:00\nDownloading urllib3-2.7.0-py3-none-any.whl (131 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 131.1/131.1 kB 4.7 MB/s eta 0:00:00\nDownloading six-1.17.0-py2.py3-none-any.whl (11 kB)\nInstalling collected packages: pydub, watchdog, urllib3, six, pyparsing, pillow, packaging, numpy, kiwisolver, idna, fonttools, cycler, charset_normalizer, certifi, requests, python-dateutil, contourpy, matplotlib, birdnetlib\nSuccessfully installed birdnetlib-0.18.1 certifi-2026.5.20 charset_normalizer-3.4.7 contourpy-1.3.3 cycler-0.12.1 fonttools-4.63.0 idna-3.18 kiwisolver-1.5.0 matplotlib-3.10.9 numpy-2.4.6 packaging-26.2 pillow-12.2.0 pydub-0.25.1 pyparsing-3.3.2 python-dateutil-2.9.0.post0 requests-2.34.2 six-1.17.0 urllib3-2.7.0 watchdog-2.1.9\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n\n[notice] A new release of pip is available: 24.0 -> 26.1.2\n[notice] To update, run: pip install --upgrade pip\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:29:26.937823",
+      "command": "pip show birdnetlib 2>&1",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 612,
+      "stdout": "Name: birdnetlib\nVersion: 0.18.1\nSummary: A python api for BirdNET-Lite and BirdNET-Analyzer\nHome-page: \nAuthor: \nAuthor-email: Joe Weiss <joe.weiss@gmail.com>\nLicense: Apache-2.0\nLocation: /usr/local/lib/python3.11/site-packages\nRequires: matplotlib, pydub, requests, watchdog\nRequired-by: \n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:34:13.147172",
+      "command": "pip install tensorflow 2>&1 | tail -20",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 279957,
+      "stdout": "Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 44.6/44.6 kB 692.3 kB/s eta 0:00:00\nDownloading wrapt-2.2.1-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (159 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 159.2/159.2 kB 6.6 MB/s eta 0:00:00\nDownloading namex-0.1.0-py3-none-any.whl (5.9 kB)\nDownloading optree-0.19.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (447 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 447.1/447.1 kB 6.0 MB/s eta 0:00:00\nDownloading rich-15.0.0-py3-none-any.whl (310 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 310.7/310.7 kB 5.6 MB/s eta 0:00:00\nDownloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 91.7/91.7 kB 4.7 MB/s eta 0:00:00\nDownloading pygments-2.20.0-py3-none-any.whl (1.2 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.2/1.2 MB 8.1 MB/s eta 0:00:00\nDownloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)\nInstalling collected packages: namex, libclang, flatbuffers, wrapt, typing_extensions, termcolor, pygments, protobuf, opt_einsum, ml_dtypes, mdurl, h5py, google_pasta, gast, astunparse, absl-py, optree, markdown-it-py, grpcio, rich, keras, tensorflow\nSuccessfully installed absl-py-2.4.0 astunparse-1.6.3 flatbuffers-25.12.19 gast-0.7.0 google_pasta-0.2.0 grpcio-1.81.0 h5py-3.14.0 keras-3.14.1 libclang-18.1.1 markdown-it-py-4.2.0 mdurl-0.1.2 ml_dtypes-0.5.4 namex-0.1.0 opt_einsum-3.4.0 optree-0.19.1 protobuf-7.35.0 pygments-2.20.0 rich-15.0.0 tensorflow-2.21.0 termcolor-3.3.0 typing_extensions-4.15.0 wrapt-2.2.1\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n\n[notice] A new release of pip is available: 24.0 -> 26.1.2\n[notice] To update, run: pip install --upgrade pip\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:34:17.419222",
+      "command": "pip show tensorflow 2>&1",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 1462,
+      "stdout": "Name: tensorflow\nVersion: 2.21.0\nSummary: TensorFlow is an open source machine learning framework for everyone.\nHome-page: https://www.tensorflow.org/\nAuthor: Google Inc.\nAuthor-email: packages@tensorflow.org\nLicense: Apache 2.0\nLocation: /usr/local/lib/python3.11/site-packages\nRequires: absl-py, astunparse, flatbuffers, gast, google_pasta, grpcio, h5py, keras, libclang, ml_dtypes, numpy, opt_einsum, packaging, protobuf, requests, setuptools, six, termcolor, typing_extensions, wrapt\nRequired-by: \n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:34:22.414831",
+      "command": "python3 -c \"import birdnetlib; print('birdnetlib version:', birdnetlib.__version__); import tensorflow as tf; print('TensorFlow version:', tf.__version__); print('GPU devices:', tf.config.list_physical_devices('GPU')); print('Built with CUDA:', tf.test.is_built_with_cuda())\"",
+      "exit_code": 1,
+      "success": false,
+      "duration_ms": 198,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.11/site-packages/birdnetlib/__init__.py\", line 1, in <module>\n    from birdnetlib.main import (\n  File \"/usr/local/lib/python3.11/site-packages/birdnetlib/main.py\", line 1, in <module>\n    import librosa\nModuleNotFoundError: No module named 'librosa'\n"
+    },
+    {
+      "timestamp": "2026-06-08T21:34:25.803579",
+      "command": "python3 -c \"import birdnetlib\" 2>&1",
+      "exit_code": 1,
+      "success": false,
+      "duration_ms": 115,
+      "stdout": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.11/site-packages/birdnetlib/__init__.py\", line 1, in <module>\n    from birdnetlib.main import (\n  File \"/usr/local/lib/python3.11/site-packages/birdnetlib/main.py\", line 1, in <module>\n    import librosa\nModuleNotFoundError: No module named 'librosa'\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:36:12.353412",
+      "command": "pip install librosa 2>&1 | tail -10",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 103882,
+      "stdout": "Downloading platformdirs-4.10.0-py3-none-any.whl (22 kB)\nDownloading threadpoolctl-3.6.0-py3-none-any.whl (18 kB)\nDownloading pycparser-3.0-py3-none-any.whl (48 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 48.2/48.2 kB 450.2 kB/s eta 0:00:00\nInstalling collected packages: threadpoolctl, soxr, scipy, pycparser, platformdirs, narwhals, msgpack, llvmlite, lazy_loader, joblib, decorator, audioread, scikit-learn, pooch, numba, cffi, soundfile, librosa\nSuccessfully installed audioread-3.1.0 cffi-2.0.0 decorator-5.3.1 joblib-1.5.3 lazy_loader-0.5 librosa-0.11.0 llvmlite-0.47.0 msgpack-1.1.2 narwhals-2.22.1 numba-0.65.1 platformdirs-4.10.0 pooch-1.9.0 pycparser-3.0 scikit-learn-1.9.0 scipy-1.17.1 soundfile-0.14.0 soxr-1.1.0 threadpoolctl-3.6.0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n\n[notice] A new release of pip is available: 24.0 -> 26.1.2\n[notice] To update, run: pip install --upgrade pip\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:36:19.952385",
+      "command": "pip show librosa 2>&1",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 4767,
+      "stdout": "Name: librosa\nVersion: 0.11.0\nSummary: Python module for audio and music processing\nHome-page: https://librosa.org\nAuthor: Brian McFee, librosa development team\nAuthor-email: brian.mcfee@nyu.edu\nLicense: ISC\nLocation: /usr/local/lib/python3.11/site-packages\nRequires: audioread, decorator, joblib, lazy_loader, msgpack, numba, numpy, pooch, scikit-learn, scipy, soundfile, soxr, typing_extensions\nRequired-by: \n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:37:21.572593",
+      "command": "python3 -c \"import birdnetlib; print('birdnetlib version:', birdnetlib.__version__)\" 2>&1",
+      "exit_code": 1,
+      "success": false,
+      "duration_ms": 58347,
+      "stdout": "/usr/local/lib/python3.11/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\n  warn(\"Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work\", RuntimeWarning)\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1780972596.400679     166 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\nWARNING: All log messages before absl::InitializeLog() is called are written to STDERR\nI0000 00:00:1780972631.025937     166 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nAttributeError: module 'birdnetlib' has no attribute '__version__'\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:37:33.352812",
+      "command": "python3 -c \"import birdnetlib; print('birdnetlib OK')\" 2>/dev/null && echo 'Import successful'",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 7214,
+      "stdout": "birdnetlib OK\nImport successful\n",
+      "stderr": ""
+    },
+    {
+      "timestamp": "2026-06-08T21:37:44.154263",
+      "command": "python3 -c \"import tensorflow as tf; print('TF version:', tf.__version__); print('Built with CUDA:', tf.test.is_built_with_cuda())\" 2>/dev/null",
+      "exit_code": 0,
+      "success": true,
+      "duration_ms": 6017,
+      "stdout": "TF version: 2.21.0\nBuilt with CUDA: True\n",
+      "stderr": ""
+    }
+  ],
+  "summary": {
+    "steps_completed": [
+      "Check for NVIDIA GPU availability: nvidia-smi 2>&1 || echo 'No NVIDIA GPU found'",
+      "Check Python version and TensorFlow status: python3 --version && pip show tensorflow 2>/dev/null || echo 'tensorflow not installed'",
+      "Install birdnetlib package: pip install birdnetlib 2>&1 | tail -30",
+      "Check if birdnetlib is installed: pip show birdnetlib 2>&1",
+      "Install TensorFlow (GPU-compatible) for BirdNET: pip install tensorflow 2>&1 | tail -20",
+      "Check if tensorflow is installed: pip show tensorflow 2>&1",
+      "Install librosa dependency for birdnetlib: pip install librosa 2>&1 | tail -10",
+      "Check if librosa was installed: pip show librosa 2>&1",
+      "Test birdnetlib import: python3 -c \"import birdnetlib; print('birdnetlib OK')\" 2>/dev/null && echo 'Import successful'",
+      "Check TensorFlow GPU build status: python3 -c \"import tensorflow as tf; print('TF version:', tf.__version__); print('Built with CUDA:', tf.test.is_built_with_cuda())\" 2>/dev/null"
+    ],
+    "steps_failed": [
+      "Install TensorFlow with GPU/CUDA support (timeout)",
+      "Verify birdnetlib and TensorFlow GPU installation (import_error)",
+      "Check birdnetlib import error (import_error)",
+      "Test birdnetlib import (unknown)"
+    ],
+    "errors_seen": [
+      {
+        "error_type": "timeout",
+        "command": "pip install tensorflow[and-cuda] 2>&1 | tail -20"
+      },
+      {
+        "error_type": "import_error",
+        "command": "python3 -c \"import birdnetlib; print('birdnetlib version:', birdnetlib.__version__); import tensorflow as tf; print('TensorFlow version:', tf.__version__); print('GPU devices:', tf.config.list_physical_devices('GPU')); print('Built with CUDA:', tf.test.is_built_with_cuda())\""
+      },
+      {
+        "error_type": "import_error",
+        "command": "python3 -c \"import birdnetlib\" 2>&1"
+      }
+    ],
+    "total_attempts": 14
+  }
+}

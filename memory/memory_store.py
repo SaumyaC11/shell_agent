@@ -4,97 +4,68 @@ from datetime import datetime
 from typing import List, Optional
 
 from observer.observer import Observation, Status
-from planner.planner import Step
-from reasoner.reasoner import Decision, Action
 
 
 @dataclass
-class StepRecord:
-    step_index: int
-    step_description: str
-    command_run: str        # may differ from step.command if Reasoner suggested a fix
-    exit_code: int
-    success: bool
-    status: str             # SUCCESS / WARNING / KNOWN_ERROR / UNKNOWN_ERROR
-    error_type: Optional[str]
-    action_taken: str       # CONTINUE / RETRY_WITH_FIX / SKIP / GIVE_UP
-    explanation: str
-    attempt: int
-    duration_ms: int
+class TAORecord:
+    thought: str                # LLM's reasoning before choosing this command
+    command: str                # shell command that was run
+    description: str            # human-readable label
+    status: str                 # success / warning / known_error / unknown_error
+    observation_summary: str    # one-line summary of what happened
+    stdout: str
+    stderr: str
+    error_type: Optional[str]   # e.g. "dependency_conflict", None on success
     timestamp: str
 
 
 class MemoryStore:
     """
-    Tracks everything that has happened in the current session.
-    Used by the Reasoner so it knows what was already tried and failed.
+    Tracks the full Thought-Action-Observation history for the current session.
+    Passed to the Planner on every call so each decision is informed by everything before it.
     """
 
     def __init__(self):
-        self._records: List[StepRecord] = []
-        self.attempts_on_current: int = 0
+        self._records: List[TAORecord] = []
 
     # ------------------------------------------------------------------
     # Write
     # ------------------------------------------------------------------
 
-    def record(
-        self,
-        step: Step,
-        command_run: str,
-        observation: Observation,
-        decision: Decision,
-        attempt: int,
-    ):
-        record = StepRecord(
-            step_index=step.index,
-            step_description=step.description,
-            command_run=command_run,
-            exit_code=0 if observation.status == Status.SUCCESS else 1,
-            success=observation.status in (Status.SUCCESS, Status.WARNING),
+    def record(self, thought: str, command: str, description: str, observation: Observation):
+        self._records.append(TAORecord(
+            thought=thought,
+            command=command,
+            description=description,
             status=observation.status.value,
+            observation_summary=observation.summary,
+            stdout=observation.raw_stdout,
+            stderr=observation.raw_stderr,
             error_type=observation.error_type,
-            action_taken=decision.action.value,
-            explanation=decision.explanation,
-            attempt=attempt,
-            duration_ms=0,
             timestamp=datetime.now().isoformat(),
-        )
-        self._records.append(record)
+        ))
 
     # ------------------------------------------------------------------
-    # Read — used by Reasoner via get_context()
+    # Read
     # ------------------------------------------------------------------
+
+    def get_history(self) -> List[TAORecord]:
+        """Full TAO history — passed to Planner.next_action() on every iteration."""
+        return list(self._records)
 
     def get_context(self) -> dict:
-        """Return a compact summary dict the Reasoner puts in ReasonContext.memory."""
-        completed = [
-            f"[{r.step_index}] {r.step_description}"
-            for r in self._records
-            if r.success and r.action_taken == Action.CONTINUE.value
-        ]
-        failed = [
-            f"[{r.step_index}] {r.step_description} ({r.error_type or 'unknown'})"
-            for r in self._records
-            if not r.success
-        ]
-        errors_seen = [
-            {"step": r.step_index, "error_type": r.error_type, "command": r.command_run}
-            for r in self._records
-            if r.error_type
-        ]
+        """Compact summary for session logging and display."""
+        succeeded = [r for r in self._records if r.status in ("success", "warning")]
+        failed = [r for r in self._records if r.status in ("known_error", "unknown_error")]
         return {
-            "steps_completed": completed,
-            "steps_failed": failed,
-            "errors_seen": errors_seen,
+            "steps_completed": [f"{r.description}: {r.command}" for r in succeeded],
+            "steps_failed": [f"{r.description} ({r.error_type or 'unknown'})" for r in failed],
+            "errors_seen": [
+                {"error_type": r.error_type, "command": r.command}
+                for r in self._records if r.error_type
+            ],
             "total_attempts": len(self._records),
         }
-
-    def get_errors(self) -> List[StepRecord]:
-        return [r for r in self._records if not r.success]
-
-    def errors_for_step(self, step_index: int) -> List[StepRecord]:
-        return [r for r in self._records if r.step_index == step_index and not r.success]
 
     # ------------------------------------------------------------------
     # Persistence
@@ -107,4 +78,4 @@ class MemoryStore:
     def load(self, path: str):
         with open(path) as f:
             data = json.load(f)
-        self._records = [StepRecord(**item) for item in data]
+        self._records = [TAORecord(**item) for item in data]

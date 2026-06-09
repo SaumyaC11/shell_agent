@@ -3,7 +3,6 @@ from enum import Enum
 from typing import Optional
 
 from sandbox.docker_sandbox import ExecutionResult
-from planner.planner import Step
 
 
 class Status(Enum):
@@ -25,21 +24,21 @@ class Observation:
 # Patterns checked against combined stdout+stderr (case-insensitive).
 # Order matters — more specific patterns first.
 KNOWN_ERROR_PATTERNS = [
-    ("timed out after",                        "timeout"),
-    ("no matching distribution found",         "package_not_found"),
-    ("could not find a version that satisfies","dependency_conflict"),
-    ("resolutionimpossible",                   "dependency_conflict"),
-    ("conflicting dependencies",               "dependency_conflict"),
-    ("cannot install",                         "dependency_conflict"),
-    ("command not found",                      "command_not_found"),
-    ("externally-managed-environment",         "externally_managed"),
-    ("modulenotfounderror",                    "import_error"),
-    ("importerror",                            "import_error"),
-    ("could not fetch url",                    "network_error"),
-    ("connection timed out",                   "network_error"),
-    ("network is unreachable",                 "network_error"),
-    ("permission denied",                      "permission_denied"),
-    ("no space left on device",                "disk_full"),
+    ("timed out after",                         "timeout"),
+    ("no matching distribution found",          "package_not_found"),
+    ("could not find a version that satisfies", "dependency_conflict"),
+    ("resolutionimpossible",                    "dependency_conflict"),
+    ("conflicting dependencies",                "dependency_conflict"),
+    ("cannot install",                          "dependency_conflict"),
+    ("command not found",                       "command_not_found"),
+    ("externally-managed-environment",          "externally_managed"),
+    ("modulenotfounderror",                     "import_error"),
+    ("importerror",                             "import_error"),
+    ("could not fetch url",                     "network_error"),
+    ("connection timed out",                    "network_error"),
+    ("network is unreachable",                  "network_error"),
+    ("permission denied",                       "permission_denied"),
+    ("no space left on device",                 "disk_full"),
 ]
 
 WARNING_PATTERNS = [
@@ -50,13 +49,13 @@ WARNING_PATTERNS = [
 ]
 
 
-def observe(result: ExecutionResult, step: Step) -> Observation:
+def observe(result: ExecutionResult) -> Observation:
     """
     Classify an ExecutionResult into a structured Observation.
     Never raises — worst case returns UNKNOWN_ERROR with full raw output.
     """
     try:
-        return _classify(result, step)
+        return _classify(result)
     except Exception as e:
         return Observation(
             status=Status.UNKNOWN_ERROR,
@@ -67,7 +66,7 @@ def observe(result: ExecutionResult, step: Step) -> Observation:
         )
 
 
-def _classify(result: ExecutionResult, step: Step) -> Observation:
+def _classify(result: ExecutionResult) -> Observation:
     combined = (result.stdout + result.stderr).lower()
 
     if result.success:
@@ -82,7 +81,7 @@ def _classify(result: ExecutionResult, step: Step) -> Observation:
             )
         return Observation(
             status=Status.SUCCESS,
-            summary=f"Command exited 0. Expected: {step.expected_outcome}",
+            summary="Command exited 0",
             error_type=None,
             raw_stdout=result.stdout,
             raw_stderr=result.stderr,
@@ -99,7 +98,6 @@ def _classify(result: ExecutionResult, step: Step) -> Observation:
                 raw_stderr=result.stderr,
             )
 
-    # failed but no pattern matched
     return Observation(
         status=Status.UNKNOWN_ERROR,
         summary=f"Command failed (exit={result.exit_code}) — cause unrecognised",
